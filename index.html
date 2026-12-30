@@ -65,18 +65,18 @@ details p:before{content:'';display:block;height:16px}
 @media(prefers-reduced-motion:no-preference){
 @keyframes rise{from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
 @keyframes glint{to{transform:translateX(110%)}}
-@keyframes mercury{0%,18%{background-position:110% 0,0 0}68%,100%{background-position:-12% 0,0 0}}
+
 @keyframes floatMark{0%,100%{translate:0 4px;rotate:-2deg}50%{translate:0 -7px;rotate:2deg}}
 @keyframes orbitTilt{from{transform:rotate(-23deg) scaleY(.87)}to{transform:rotate(-12deg) scaleY(1.18)}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #8fe7b465}85%,100%{box-shadow:0 0 0 8px #8fe7b400}}
 @keyframes popup{from{opacity:0;transform:translateY(12px) scale(.96)}}
 @keyframes fade{from{opacity:0}}
-header,.copy h1,.copy p,.actions,.rise{animation:rise .72s cubic-bezier(.2,.78,.23,1) backwards}
-.copy h1{animation-delay:.08s}.copy p,.post:nth-child(2),.row>div:nth-child(2),details:nth-of-type(2){animation-delay:.12s}
+header,.copy p,.actions,.rise{animation:rise .72s cubic-bezier(.2,.78,.23,1) backwards}
+.copy p,.post:nth-child(2),.row>div:nth-child(2),details:nth-of-type(2){animation-delay:.12s}
 .actions,.post:nth-child(3),details:nth-of-type(3){animation-delay:.21s}
 [data-motion]:not(.rise){opacity:0}
 [data-motion]:focus-within{opacity:1}
-.inview h2 em{animation:mercury 5s ease-in-out infinite}
+
 .inview .orbit{animation:floatMark 5.6s ease-in-out infinite}
 .inview .ring{animation:orbitTilt 4.5s ease-in-out infinite alternate}
 .inview .glassmark:before{animation:glint 3.7s ease-in-out infinite}
@@ -95,10 +95,34 @@ dialog[open]::backdrop{animation:fade .24s}
 @media(prefers-reduced-motion:reduce){.pill,.post{transition:none}.pill:hover,.post:hover{transform:none}}
 @media(forced-colors:active){#inside em,#soon em,.glassmark span{color:CanvasText}}
 
+.wordmark{white-space:nowrap;perspective:1000px}
+.wordmark span{display:inline-block;padding:0 .085em .09em;margin:0 -.085em -.09em;transform-origin:50% 75%;color:#fff}
+.wordmark span:first-child{margin-right:-.145em}
+.wordmark span:nth-child(4){margin-right:-.105em}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+.wordmark span{background:linear-gradient(113deg,transparent 33%,#fff5 43%,#fff 50%,#fff5 57%,transparent 67%) 110% 0/300% 100% no-repeat,linear-gradient(175deg,#fff 20%,#ededf3 46%,#b3b6c1 64%,#f7f8ff 86%);-webkit-background-clip:text;background-clip:text;color:transparent}
+}
+@media(prefers-reduced-motion:no-preference){
+@keyframes letterIn{from{opacity:0;transform:translate3d(0,.24em,0) rotateX(-48deg)}to{opacity:1;transform:none}}
+@keyframes letterLight{0%,4%{background-position:110% 0,0 0}16%,100%{background-position:-10% 0,0 0}}
+@keyframes letterWave{0%,3%,22%,100%{translate:0 0}11%{translate:0 -.035em}}
+.wordmark span{animation:letterIn .78s cubic-bezier(.17,.85,.25,1) calc(.045s * var(--i)) backwards,letterLight 5.6s ease-in-out calc(.65s + .105s * var(--i)) infinite,letterWave 5.6s ease-in-out calc(.65s + .105s * var(--i)) infinite}
+.copy p{animation-delay:.39s}.copy .actions{animation-delay:.49s}
+
+}
+@media(forced-colors:active){.wordmark span{color:CanvasText}}
+@media(prefers-reduced-motion:no-preference){
+.copy.away .wordmark span,.copy.away p,.copy.away .actions,header.away{animation:none}
+@keyframes premiumLift{0%,58%,100%{translate:0 0;scale:1}26%{translate:0 -.055em;scale:1.024}}
+@keyframes premiumLight{0%{background-position:110% 0,0 0}55%,100%{background-position:-12% 0,0 0}}
+h2.rise em{animation:premiumLight 3.8s ease-in-out infinite,premiumLift 3.8s ease-in-out infinite;transform-origin:center}
+}
+.wordmark{letter-spacing:-.049em}
+
 </style>
 <canvas aria-hidden="true"></canvas>
 <header><a class="logo" href="#home" aria-label="VeyProdz home">vp</a><nav><a href="#edits">Edits</a><a href="#inside">Premium</a><a href="#community">Discord</a><a href="#faq">FAQ</a></nav><a class="pill" href="https://www.tiktok.com/@veyprodz" target="_blank" rel="noopener">TikTok</a></header>
-<main><section class="hero" id="home"><div class="copy"><h1>VeyProdz</h1><p>Football edits by @veyprodz</p><div class="actions"><a class="pill" href="https://www.tiktok.com/@veyprodz" target="_blank" rel="noopener">Watch on TikTok</a><a class="pill ghost" href="#inside">Explore Premium</a></div></div></section>
+<main><section class="hero" id="home"><div class="copy"><h1 class="wordmark" aria-label="VeyProdz"><span aria-hidden="true" style="--i:0">V</span><span aria-hidden="true" style="--i:1">e</span><span aria-hidden="true" style="--i:2">y</span><span aria-hidden="true" style="--i:3">P</span><span aria-hidden="true" style="--i:4">r</span><span aria-hidden="true" style="--i:5">o</span><span aria-hidden="true" style="--i:6">d</span><span aria-hidden="true" style="--i:7">z</span></h1><p>Football edits by @veyprodz</p><div class="actions"><a class="pill" href="https://www.tiktok.com/@veyprodz" target="_blank" rel="noopener">Watch on TikTok</a><a class="pill ghost" href="#inside">Explore Premium</a></div></div></section>
 <article id="edits"><h2>Featured edits.</h2><div class="posts"><a class="post winter" href="https://www.tiktok.com/@veyprodz/video/7722924546701020438" target="_blank" rel="noopener noreferrer"><span class="art" aria-hidden="true">10</span><span class="postlabel"><strong>Last Christmas</strong><small>Neymar Jr · Video</small></span><span class="out" aria-hidden="true">↗</span></a><a class="post brasil" href="https://www.tiktok.com/@veyprodz/video/7721565321366228246" target="_blank" rel="noopener noreferrer"><span class="art" aria-hidden="true">NJR</span><span class="postlabel"><strong>Good Looking</strong><small>Neymar Jr · New CC</small></span><span class="out" aria-hidden="true">↗</span></a><a class="post silver" href="https://www.tiktok.com/@veyprodz/video/7714780049689333014" target="_blank" rel="noopener noreferrer"><span class="art" aria-hidden="true">11</span><span class="postlabel"><strong>Gata Only</strong><small>Neymar Jr · vs Lille</small></span><span class="out" aria-hidden="true">↗</span></a></div></article>
 <article id="inside"><span class="eyebrow">Free editing pack</span><h2>VeyProdz <em>Premium</em></h2><div class="row"><div><strong>9 premium CCs</strong><p>Choose from nine colour corrections, including Cold, Grey, Rainbow and Soft.</p></div><div><strong>10+ editing presets</strong><p>Try panning, radial blur and glitch effects in After Effects. Some presets require extra plugins.</p></div></div><div class="packlinks"><button class="pill" data-access>Get early access</button><a href="#soon">What’s next <span aria-hidden="true">↓</span></a></div></article>
 <article id="community"><div id="count" hidden></div><h2>Join my Discord.</h2><p>Share your football edits, get feedback and find editing resources. I’m also giving away early access to VeyProdz Premium in the server.</p><a class="pill ghost" href="https://discord.gg/vnCCBgmyAf" target="_blank" rel="noopener noreferrer">Join Discord</a></article>
@@ -251,12 +275,12 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const targets=document.querySelectorAll('article>h2,article>.eyebrow,.post,#inside .row>div,.packlinks,#community>p,#community>.pill,#soon>p,#soon>.pill,details,footer')
 if('IntersectionObserver' in window){
  const reveal=new IntersectionObserver(records=>{
-  for(const {target,isIntersecting} of records)if(isIntersecting){
-    target.classList.add('rise')
-    reveal.unobserve(target)
-  }
- },{rootMargin:'0px 0px -3% 0px'})
- targets.forEach(el=>{el.setAttribute('data-motion','');reveal.observe(el)})
+  for(const {target,isIntersecting} of records)if(isIntersecting)target.classList.add('rise')
+ },{rootMargin:'0px'})
+ const reset=new IntersectionObserver(records=>{
+  for(const {target,isIntersecting} of records)if(!isIntersecting)target.classList.remove('rise')
+ },{rootMargin:'36px 0px'})
+ targets.forEach(el=>{el.setAttribute('data-motion','');reveal.observe(el);reset.observe(el)})
  const active=new IntersectionObserver(records=>{
   for(const {target,isIntersecting} of records)target.classList.toggle('inview',isIntersecting)
  })
@@ -277,6 +301,13 @@ document.querySelectorAll('details').forEach(detail=>{
   motion.onfinish=()=>{detail.open=opening;detail.classList.remove('closing')}
  })
 })
+
+if('IntersectionObserver' in window){
+ const heroView=new IntersectionObserver(records=>{
+   for(const {target,isIntersecting} of records)target.classList.toggle('away',!isIntersecting)
+ })
+ document.querySelectorAll('.copy,header').forEach(el=>heroView.observe(el))
+}
 
 async function count(){
  if(document.hidden)return
