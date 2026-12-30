@@ -241,7 +241,7 @@ header .vpShine{font-size:1.05em}
  @keyframes glassPass{0%,10%{transform:translateX(-65%)}72%,100%{transform:translateX(65%)}}
  @keyframes vpGlint{0%,10%{background-position:110% 0,0 0}68%,100%{background-position:-10% 0,0 0}}
  @keyframes vpBob{0%,100%{transform:translateY(0) rotate(-3deg)}48%{transform:translateY(-2px) rotate(3deg) scale(1.045)}}
- header .vpShine,.spinning .vpShine{animation:vpGlint 3.25s ease-in-out infinite,vpBob 4.5s ease-in-out infinite}
+ header .vpShine,.openingMark .vpShine,.spinning .vpShine{animation:vpGlint 3.25s ease-in-out infinite,vpBob 4.5s ease-in-out infinite}
  .spinning .face.cover:after,.spinning .face.reverse:after{animation:glassPass 5.8s ease infinite}
  .spinning .object3d{will-change:transform}
 }
@@ -336,50 +336,31 @@ header .vpShine{font-size:1.05em}
  #vpIntro:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 49%,#171922 0%,#060609 40%,#030305 100%);animation:openingFade 3s both;will-change:opacity}
  .openingFlight{position:relative;width:min(42vw,29vh,235px);will-change:transform;animation:openingAcross 3s both}
  .openingMark{position:relative;transform-origin:50% 50%;will-change:opacity,transform;animation:openingLens 3s linear both}
- .openingMark svg{display:block;width:100%;overflow:visible}
+ .openingMark{display:grid;place-items:center}.openingMark .vpShine{font-size:min(36vw,24vh,195px)}
  .openingMark:before{content:"";position:absolute;inset:-45%;background:radial-gradient(ellipse,#dce5ff21,transparent 65%);will-change:opacity,transform;animation:openingAura 3s ease-in-out both}
- .openingFlash{will-change:transform;animation:openingBeam 1.65s cubic-bezier(.36,.14,.53,.92) .48s both}
+
  .openingHold header,.openingHold .copy h1 span,.openingHold .copy p,.openingHold .copy .actions{animation-play-state:paused}
  .openingVP header .logo{animation:vpLanding 3s both}
  @keyframes openingFade{0%,66%{opacity:1;animation-timing-function:cubic-bezier(.45,.01,.25,1)}93%,100%{opacity:0}}
- @keyframes vpLanding{0%,89%{opacity:0}96%,100%{opacity:1}}
+ @keyframes vpLanding{0%,92%{opacity:0}96%,100%{opacity:1}}
  @keyframes openingAcross{0%,61%{transform:translate3d(0,0,0);animation-timing-function:cubic-bezier(.54,0,.25,1)}92%,100%{transform:translate3d(var(--dockX),0,0)}}
  @keyframes openingLens{
   0%{opacity:0;transform:translate3d(0,6%,0) scale(.74);animation-timing-function:cubic-bezier(.16,.76,.27,.98)}
   26%{opacity:1;transform:translate3d(0,0,0) scale(.96)}
   61%{opacity:1;transform:translate3d(0,-1%,0) scale(1.055);animation-timing-function:cubic-bezier(.38,.01,.18,1)}
-  89%{opacity:1;transform:translate3d(0,var(--dockY),0) scale(var(--dockScale))}
+  92%{opacity:1;transform:translate3d(0,var(--dockY),0) scale(var(--dockScale))}
   96%,100%{opacity:0;transform:translate3d(0,var(--dockY),0) scale(var(--dockScale))}
  }
  @keyframes openingAura{0%,100%{opacity:0;transform:scale(.75)}48%{opacity:1;transform:scale(1.1)}}
- @keyframes openingBeam{from{transform:translateX(0)}to{transform:translateX(505px)}}
- .openingWait #vpIntro:before,.openingWait .openingFlight,.openingWait .openingMark,.openingWait .openingMark:before,.openingWait .openingFlash,.openingWait header .logo{animation:none}
+
+ .openingWait #vpIntro:before,.openingWait .openingFlight,.openingWait .openingMark,.openingWait .openingMark:before,.openingWait header .logo{animation:none}
  .openingWait .openingMark{opacity:.001;transform:scale(.74)}
 }
 
 </style>
 <div id="vpIntro" aria-hidden="true">
  <div class="openingFlight"><div class="openingMark">
- <svg viewBox="0 0 268 202" fill="none" focusable="false">
-  <defs>
-   <path id="openingGlyph" fill-rule="evenodd" d="M12 37Q10 32 16 32H45Q50 32 51 37L76 116L101 37Q102 32 107 32H135Q141 32 139 37L98 145Q96 150 91 150H60Q55 150 53 145ZM145 37Q145 32 150 32H175Q180 32 180 37V47C200 16 257 22 257 90C257 157 205 165 181 137V186Q181 191 176 191H150Q145 191 145 186ZM180 91C180 134 222 134 222 91C222 48 180 48 180 91Z"/>
-   <linearGradient id="openingSilver" x1=".18" y1="0" x2=".43" y2="1">
-    <stop stop-color="#fff"/><stop offset=".14" stop-color="#cfd2dc"/><stop offset=".34" stop-color="#646a79"/><stop offset=".44" stop-color="#2d313f"/><stop offset=".49" stop-color="#999eae"/><stop offset=".53" stop-color="#f9fbff"/><stop offset=".63" stop-color="#b9bdcb"/><stop offset=".85" stop-color="#4a4e5e"/><stop offset="1" stop-color="#f8faff"/>
-   </linearGradient>
-   <linearGradient id="openingRim" x1=".6" y1="0" x2=".25" y2="1">
-    <stop stop-color="#fff"/><stop offset=".36" stop-color="#cbd3f4" stop-opacity=".24"/><stop offset=".58" stop-color="#fff"/><stop offset=".84" stop-color="#a9b5d4" stop-opacity=".28"/><stop offset="1" stop-color="#fff"/>
-   </linearGradient>
-   <linearGradient id="openingFlash"><stop stop-color="white" stop-opacity="0"/><stop offset=".38" stop-color="white" stop-opacity=".25"/><stop offset=".52" stop-color="white"/><stop offset=".58" stop-color="white" stop-opacity=".2"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
-   <clipPath id="openingClip"><use href="#openingGlyph" clip-rule="evenodd"/></clipPath>
-  </defs>
-  <use href="#openingGlyph" transform="translate(0 3)" fill="#12151e" stroke="url(#openingRim)" stroke-width="1.5"/>
-  <use href="#openingGlyph" fill="url(#openingSilver)" stroke="url(#openingRim)" stroke-width="2"/>
-  <g clip-path="url(#openingClip)">
-   <path d="M-5 105Q75 43 161 82T282 42V64Q205 128 115 85Q64 63 -5 109Z" fill="#ffffff38" stroke="#fff9" stroke-width=".8"/>
-   <path d="M-12 73Q62 122 149 73T280 97" stroke="#fff8" stroke-width="1.2"/>
-   <g transform="skewX(-19)"><rect class="openingFlash" x="-150" width="148" height="202" fill="url(#openingFlash)"/></g>
-  </g>
- </svg></div>
+ <span class="vpShine">vp</span></div>
  </div>
 </div>
 <script>
@@ -396,10 +377,10 @@ header .vpShine{font-size:1.05em}
   const mark=splash.querySelector('.openingFlight')
   if(!bar||!mark.offsetWidth)return
   const x=bar.offsetLeft+bar.clientLeft+target.offsetLeft+target.offsetWidth/2
-  const y=bar.offsetTop+bar.clientTop+target.offsetTop+target.offsetHeight/2-2
+  const y=bar.offsetTop+bar.clientTop+target.offsetTop+target.offsetHeight/2-1
   splash.style.setProperty('--dockX',(x-splash.clientWidth/2)+'px')
   splash.style.setProperty('--dockY',(y-splash.clientHeight/2)+'px')
-  splash.style.setProperty('--dockScale',parseFloat(getComputedStyle(target.firstElementChild).fontSize)*1.22/mark.offsetWidth)
+  splash.style.setProperty('--dockScale',parseFloat(getComputedStyle(target.firstElementChild).fontSize)/parseFloat(getComputedStyle(mark.querySelector('.vpShine')).fontSize))
  }
  function finish(){
   clearTimeout(timer);clearTimeout(reveal);window.removeEventListener('resize',dock)
