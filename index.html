@@ -25,20 +25,90 @@ article>p{max-width:620px}article h2{margin-bottom:30px}
 .postlabel{display:grid;gap:6px;text-shadow:0 1px 8px black}.post strong{font-size:clamp(19px,2vw,26px);letter-spacing:-.05em}.post small{color:#d2d2db;font-size:14px}
 .out{display:grid;place-items:center;border:1px solid #ffffff42;border-radius:50%;width:42px;height:42px;background:#10101588;font-size:24px}
 .out{position:absolute;right:16px;top:16px;font-size:18px}
-#soon a{text-decoration:underline;text-underline-offset:3px}
+
 #count,.eyebrow{color:#c6c6cf;font-size:14px;margin-bottom:18px;display:block}#count[hidden]{display:none}#count:before{content:'';display:inline-block;background:#8fe7b4;width:7px;height:7px;border-radius:50%;margin-right:9px}
 #soon{text-align:center;position:relative;background:radial-gradient(ellipse at 50% 100%,#9499bd26,transparent 68%)}#soon p{margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:12px}
-#soon h2{background:linear-gradient(#fff 30%,#73737c);background-clip:text;color:transparent}
+
 @media(max-width:760px){.posts{display:flex;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;gap:12px;padding-bottom:12px}.post{flex:0 0 min(76vw,310px);scroll-snap-align:start}.art{font-size:102px}.brasil .art{font-size:72px}}
-@media(prefers-reduced-motion:no-preference){.arrive{animation:arrive .58s ease-out both}@keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}}
+/* Silver type and the next project */
+#inside h2,#soon h2{line-height:1.14;letter-spacing:-.065em}
+#inside em,#soon em{font-weight:570;letter-spacing:-.065em;font-size:.98em;line-height:1.14;padding:0 .13em .09em .04em;background:linear-gradient(112deg,transparent 35%,#fff2 43%,#fff 49%,#fff7 51%,transparent 60%) 110% 0/280% 100% no-repeat,linear-gradient(176deg,#fcfcff 17%,#c1c2cb 45%,#83858f 58%,#f7f8ff 86%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.packlinks{display:flex;gap:26px;align-items:center;margin-top:34px;flex-wrap:wrap}
+.packlinks a{display:inline-flex;gap:8px;align-items:center;font-size:15px;color:#ddd}
+#soon{isolation:isolate;padding:80px 0 95px;background:radial-gradient(ellipse at 50% 42%,#969caf12,transparent 70%)}
+#soon p{max-width:440px;text-wrap:balance}
+#soon h2{margin-bottom:16px}
+#soon .eyebrow{margin-bottom:12px}
+.orbital{position:relative;width:min(350px,90%);aspect-ratio:1.8;margin:0 auto 30px;display:grid;place-items:center}
+.orbit{position:absolute;inset:0;display:grid;place-items:center}
+.glassmark{width:39%;aspect-ratio:1;display:grid;place-items:center;border-radius:29%;border:1px solid #ffffff7a;background:linear-gradient(135deg,#fff6,transparent 24%,#fff1 49%,transparent 67%,#fff3),radial-gradient(ellipse at 45% 120%,#90939f,transparent 46%),#15161ce8;box-shadow:inset 1px 2px 3px #fff9,inset -2px -3px 6px #fff4,inset 0 0 28px #ffffff24,0 16px 44px #0009,0 0 62px #dce4ff1f;transform:rotate(-8deg);overflow:hidden}
+.glassmark span{font-size:clamp(47px,13vw,76px);font-weight:730;letter-spacing:-.1em;line-height:1.2;padding:0 .11em .19em 0;background:linear-gradient(170deg,#fff 32%,#7d818c 64%,#f7f9ff 80%);background-clip:text;color:transparent;filter:drop-shadow(0 3px 3px #0008)}
+.ring{position:absolute;inset:30% 2%;border-radius:50%;transform:rotate(-19deg);box-shadow:inset 0 2px 1px #fff9,inset 0 6px 5px #ffffff26,inset 0 -2px 2px #fffd,0 2px 5px #fff3,0 -1px #fff9}
+.front{clip-path:inset(49% -6% -18%);background:radial-gradient(ellipse closest-side,transparent 78%,#fff3 93%,#fff8 98%,transparent)}
+.front:after{content:'';position:absolute;bottom:-1px;left:48%;width:32%;height:3px;border-radius:100%;background:white;box-shadow:0 0 10px 3px #ffffff7a;transform:rotate(-3deg)}
+.pill,.glassmark,.post{position:relative;isolation:isolate;overflow:hidden}
+.pill:before,.glassmark:before,.post:before{content:'';position:absolute;inset:-10%;pointer-events:none;background:linear-gradient(110deg,transparent 28%,#fff0 39%,#ffffff42 50%,transparent 61%);transform:translateX(-110%)}
+nav a{position:relative}
+nav a:after{content:'';position:absolute;inset:auto 0 -6px;height:1px;background:currentColor;scale:0 1;transform-origin:left}
+summary:after{content:'+';font-size:25px;line-height:1;transform-origin:center}
+details[open] summary:after{content:'+';transform:rotate(45deg)}
+details.closing summary:after{transform:none}
+details p{overflow:hidden;padding:0 30px 0 0}
+details p:before{content:'';display:block;height:16px}
+@media(max-width:680px){
+#soon{padding:58px 0 68px}
+#soon h2{font-size:clamp(32px,10vw,55px)}
+#inside h2{font-size:clamp(35px,9.6vw,58px);margin-bottom:24px}
+.packlinks{gap:18px}.packlinks a{font-size:14px}.packlinks .pill{padding:0 17px}
+.orbital{margin-bottom:20px}
+}
+@media(prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
+@keyframes glint{to{transform:translateX(110%)}}
+@keyframes mercury{0%,18%{background-position:110% 0,0 0}68%,100%{background-position:-12% 0,0 0}}
+@keyframes floatMark{0%,100%{translate:0 4px;rotate:-2deg}50%{translate:0 -7px;rotate:2deg}}
+@keyframes orbitTilt{from{transform:rotate(-23deg) scaleY(.87)}to{transform:rotate(-12deg) scaleY(1.18)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #8fe7b465}85%,100%{box-shadow:0 0 0 8px #8fe7b400}}
+@keyframes popup{from{opacity:0;transform:translateY(12px) scale(.96)}}
+@keyframes fade{from{opacity:0}}
+header,.copy h1,.copy p,.actions,.rise{animation:rise .72s cubic-bezier(.2,.78,.23,1) backwards}
+.copy h1{animation-delay:.08s}.copy p,.post:nth-child(2),.row>div:nth-child(2),details:nth-of-type(2){animation-delay:.12s}
+.actions,.post:nth-child(3),details:nth-of-type(3){animation-delay:.21s}
+[data-motion]:not(.rise){opacity:0}
+[data-motion]:focus-within{opacity:1}
+.inview h2 em{animation:mercury 5s ease-in-out infinite}
+.inview .orbit{animation:floatMark 5.6s ease-in-out infinite}
+.inview .ring{animation:orbitTilt 4.5s ease-in-out infinite alternate}
+.inview .glassmark:before{animation:glint 3.7s ease-in-out infinite}
+.inview #count:before{animation:pulse 2.8s infinite}
+nav a:after,.out,.pill span,.packlinks a span,summary:after,.logo,summary{transition:transform .32s,scale .32s,translate .32s,color .32s}
+nav a:is(:hover,:focus-visible):after{scale:1 1}
+.logo:hover{transform:rotate(-6deg) scale(1.07)}
+.pill:is(:hover,:focus-visible):before,.post:is(:hover,:focus-visible):before{animation:glint .8s ease-out}
+.post:hover .out,.pill:hover span{translate:2px -2px}
+.packlinks a:hover span{translate:0 4px}
+.pill:active,.post:active{transform:scale(.97)}
+summary:hover{color:#d0d3dd}
+dialog[open]{animation:popup .32s cubic-bezier(.18,.8,.2,1)}
+dialog[open]::backdrop{animation:fade .24s}
+}
+@media(prefers-reduced-motion:reduce){.pill,.post{transition:none}.pill:hover,.post:hover{transform:none}}
+@media(forced-colors:active){#inside em,#soon em,.glassmark span{color:CanvasText}}
+
 </style>
 <canvas aria-hidden="true"></canvas>
 <header><a class="logo" href="#home" aria-label="VeyProdz home">vp</a><nav><a href="#edits">Edits</a><a href="#inside">Premium</a><a href="#community">Discord</a><a href="#faq">FAQ</a></nav><a class="pill" href="https://www.tiktok.com/@veyprodz" target="_blank" rel="noopener">TikTok</a></header>
 <main><section class="hero" id="home"><div class="copy"><h1>VeyProdz</h1><p>Football edits by @veyprodz</p><div class="actions"><a class="pill" href="https://www.tiktok.com/@veyprodz" target="_blank" rel="noopener">Watch on TikTok</a><a class="pill ghost" href="#inside">Explore Premium</a></div></div></section>
 <article id="edits"><h2>Featured edits.</h2><div class="posts"><a class="post winter" href="https://www.tiktok.com/@veyprodz/video/7722924546701020438" target="_blank" rel="noopener noreferrer"><span class="art" aria-hidden="true">10</span><span class="postlabel"><strong>Last Christmas</strong><small>Neymar Jr · Video</small></span><span class="out" aria-hidden="true">↗</span></a><a class="post brasil" href="https://www.tiktok.com/@veyprodz/video/7721565321366228246" target="_blank" rel="noopener noreferrer"><span class="art" aria-hidden="true">NJR</span><span class="postlabel"><strong>Good Looking</strong><small>Neymar Jr · New CC</small></span><span class="out" aria-hidden="true">↗</span></a><a class="post silver" href="https://www.tiktok.com/@veyprodz/video/7714780049689333014" target="_blank" rel="noopener noreferrer"><span class="art" aria-hidden="true">11</span><span class="postlabel"><strong>Gata Only</strong><small>Neymar Jr · vs Lille</small></span><span class="out" aria-hidden="true">↗</span></a></div></article>
-<article id="inside"><h2>VeyProdz <em>Premium</em></h2><div class="row"><div><strong>9 premium CCs</strong><p>Choose from nine colour corrections, including Cold, Grey, Rainbow and Soft.</p></div><div><strong>10+ editing presets</strong><p>Try panning, radial blur and glitch effects in After Effects. Some presets require extra plugins.</p></div></div><button class="pill" data-access>Get early access</button></article>
+<article id="inside"><span class="eyebrow">Free editing pack</span><h2>VeyProdz <em>Premium</em></h2><div class="row"><div><strong>9 premium CCs</strong><p>Choose from nine colour corrections, including Cold, Grey, Rainbow and Soft.</p></div><div><strong>10+ editing presets</strong><p>Try panning, radial blur and glitch effects in After Effects. Some presets require extra plugins.</p></div></div><div class="packlinks"><button class="pill" data-access>Get early access</button><a href="#soon">What’s next <span aria-hidden="true">↓</span></a></div></article>
 <article id="community"><div id="count" hidden></div><h2>Join my Discord.</h2><p>Share your football edits, get feedback and find editing resources. I’m also giving away early access to VeyProdz Premium in the server.</p><a class="pill ghost" href="https://discord.gg/vnCCBgmyAf" target="_blank" rel="noopener noreferrer">Join Discord</a></article>
-<article id="soon"><span class="eyebrow">Coming soon</span><h2>After Premium.</h2><p>I’ve got another project in the works. I’ll share the first look on <a href="#community">Discord</a>.</p></article><article id="faq"><h2>FAQ</h2><details><summary>Is the whole pack free?</summary><p>Yes. All nine colour corrections and the full set of presets are free.</p></details><details><summary>How do I get early access?</summary><p><a style="text-decoration:underline;text-underline-offset:3px" href="https://discord.gg/vnCCBgmyAf" target="_blank" rel="noopener noreferrer">Join the VeyProdz Discord</a> and look for the early access giveaway announcement.</p></details><details><summary>Where will the next release be announced?</summary><p>Join the VeyProdz Discord for updates on the next drop.</p></details></article></main>
+<article id="soon">
+<div class="orbital" aria-hidden="true"><div class="orbit"><div class="ring"></div><div class="glassmark"><span>vp</span></div><div class="ring front"></div></div></div>
+<span class="eyebrow">Next project</span>
+<h2>After <em>Premium.</em></h2>
+<p>I’m working on my next project. You’ll see it first on Discord.</p>
+<a class="pill ghost" href="https://discord.gg/vnCCBgmyAf" target="_blank" rel="noopener noreferrer">Get the first look <span aria-hidden="true">↗</span></a>
+</article><article id="faq"><h2>FAQ</h2><details><summary>Is the whole pack free?</summary><p>Yes. All nine colour corrections and the full set of presets are free.</p></details><details><summary>How do I get early access?</summary><p><a style="text-decoration:underline;text-underline-offset:3px" href="https://discord.gg/vnCCBgmyAf" target="_blank" rel="noopener noreferrer">Join the VeyProdz Discord</a> and look for the early access giveaway announcement.</p></details><details><summary>Where will the next release be announced?</summary><p>Join the VeyProdz Discord for updates on the next drop.</p></details></article></main>
 <footer><a href="#home" class="logo">vp</a><button data-access class="pill">Get early access</button></footer>
 <dialog aria-labelledby="title"><h2 id="title">Early access</h2><p>Join the VeyProdz Discord and look for the Premium giveaway announcement to find out how to enter.</p><form method="dialog"><a class="pill ghost" style="margin:22px 10px 0 0" href="https://discord.gg/vnCCBgmyAf" target="_blank" rel="noopener noreferrer">Join Discord</a><button class="pill">Got it</button></form></dialog>
 <script>
@@ -177,12 +247,37 @@ requestAnimationFrame(loop);
 <script>
 (()=>{
 const q=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const targets=document.querySelectorAll('article>h2,article>.eyebrow,.post,#inside .row>div,.packlinks,#community>p,#community>.pill,#soon>p,#soon>.pill,details,footer')
 if('IntersectionObserver' in window){
- const io=new IntersectionObserver(entries=>entries.forEach(e=>{
- if(e.isIntersecting){e.target.classList.add('arrive');io.unobserve(e.target)}
- }),{rootMargin:'0px 0px 30px'})
- document.querySelectorAll('article').forEach(el=>io.observe(el))
+ const reveal=new IntersectionObserver(records=>{
+  for(const {target,isIntersecting} of records)if(isIntersecting){
+    target.classList.add('rise')
+    reveal.unobserve(target)
+  }
+ },{rootMargin:'0px 0px -3% 0px'})
+ targets.forEach(el=>{el.setAttribute('data-motion','');reveal.observe(el)})
+ const active=new IntersectionObserver(records=>{
+  for(const {target,isIntersecting} of records)target.classList.toggle('inview',isIntersecting)
+ })
+ document.querySelectorAll('#inside,#soon,#community').forEach(el=>active.observe(el))
 }
+document.querySelectorAll('details').forEach(detail=>{
+ const summary=detail.querySelector('summary'),answer=detail.querySelector('p')
+ let motion
+ summary.addEventListener('click',e=>{
+  if(reduce.matches||!answer.animate)return
+  e.preventDefault()
+  const opening=!detail.open||detail.classList.contains('closing')
+  const height=detail.open?answer.getBoundingClientRect().height:0
+  motion?.cancel()
+  detail.open=true
+  detail.classList.toggle('closing',!opening)
+  motion=answer.animate([{height:height+'px',opacity:opening?0:1},{height:(opening?answer.scrollHeight:0)+'px',opacity:opening?1:0}],{duration:opening?310:210,easing:'cubic-bezier(.22,.8,.3,1)'})
+  motion.onfinish=()=>{detail.open=opening;detail.classList.remove('closing')}
+ })
+})
+
 async function count(){
  if(document.hidden)return
  const badge=q('#count')
